@@ -290,6 +290,7 @@ export class FeatureToggle {
       onFeaturesChanged: (featuresVersion) => {
         void this.handleStreamVersion(featuresVersion);
       },
+      onUnauthorized: () => this.handle401(),
     });
     this.streamClient.start();
   }

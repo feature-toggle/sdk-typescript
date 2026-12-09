@@ -10,6 +10,8 @@ export type FeatureStreamCallbacks = {
   onEvent?: (event: ParsedSseEvent) => void;
   onFeaturesChanged: (featuresVersion: number) => void;
   onDisconnect?: () => void;
+  /** The API refused the key (`401`). The client has closed itself. */
+  onUnauthorized?: () => void;
 };
 
 const INITIAL_RECONNECT_MS = 1_000;
@@ -144,6 +146,13 @@ export class FeatureStreamClient {
       );
 
       if (!response.ok || !response.body) {
+        // A refused key won't start working on a retry: stop for good.
+        if (response.status === 401) {
+          if (this.closed) return;
+          this.close();
+          this.callbacks.onUnauthorized?.();
+          return;
+        }
         // Live updates paused: wait for Retry-After instead of retrying.
         if (response.status === 429) {
           retryAfterMs = parseRetryAfterMs(response.headers.get("Retry-After"));

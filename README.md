@@ -122,4 +122,4 @@ Same read methods plus `init()` and `refresh()`. No `close()` or background tran
 
 `key`, `type`, `value`, `enabled`, `deprecated`, optional `inFavorOf`. HTTP contract: [Feature API](https://featuretoggle.com/docs/feature-api).
 
-Enabled deprecated features are included in the bulk fetch. The SDK logs a one-time `console.warn` per key on `isEnabled()` / `getValue()`. On **401**, cache clears and transport stops. On **403**, one-time `console.warn` per instance with the API message.
+Enabled deprecated features are included in the bulk fetch. The SDK logs a one-time `console.warn` per key on `isEnabled()` / `getValue()`. On **401**, from a feature read or the live stream, the cache clears, subscribers are notified, and transport stops: the stream doesn't reconnect. On **403**, one-time `console.warn` per instance with the API message.

@@ -321,16 +321,16 @@ describe("FeatureToggle stream 401", () => {
       "FeatureToggle: API key unauthorized; cache cleared",
     );
 
-    // No further reconnects are scheduled, and any stray timer stays inert.
+    // No further reconnects are scheduled.
     expect(timers).toHaveLength(0);
-    for (const fn of timers.splice(0)) fn();
-    await flush();
-    expect(streamCalls).toBe(2);
 
-    // A fresh init() opens a new stream rather than staying shut.
+    // A fresh init() opens a new stream rather than staying shut; a 401 on
+    // that first connect stops it the same way.
     await ft.init();
     await flush();
     expect(streamCalls).toBe(3);
+    expect(timers).toHaveLength(0);
+    expect(ft.getFeatures()).toEqual([]);
     ft.close();
   });
 });

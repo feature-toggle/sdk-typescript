@@ -112,6 +112,8 @@ Each time the stream opens or reopens, it uses one sync. If the API answers `429
 
 Reconnects wait a random part of a backoff that doubles from 1 s to 30 s (between half and all of it), so many clients dropped at once don't all come back at the same moment. If the live connection keeps closing within about a minute (often a proxy, a `fetch` timeout or a flaky network), reconnects back off to save syncs and the SDK logs one warning saying so.
 
+If the API answers `401` (an invalid or revoked key), on a feature read or when the stream connects, the SDK clears its cached features, notifies subscribers, logs `FeatureToggle: API key unauthorized; cache cleared`, and stops all transport: the stream doesn't reconnect.
+
 `stream` / `pollInterval` semantics: [Caching and syncs](https://featuretoggle.com/docs/caching). Shared env vars: [SDKs](https://featuretoggle.com/docs/sdks).
 
 ### `FeatureToggleServer`

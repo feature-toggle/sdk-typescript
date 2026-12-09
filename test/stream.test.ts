@@ -250,3 +250,87 @@ describe("FeatureToggle stream", () => {
     ft.close();
   });
 });
+
+describe("FeatureToggle stream 401", () => {
+  const realSetTimeout = globalThis.setTimeout;
+  const realClearTimeout = globalThis.clearTimeout;
+  const realWarn = console.warn;
+
+  afterEach(() => {
+    globalThis.setTimeout = realSetTimeout;
+    globalThis.clearTimeout = realClearTimeout;
+    console.warn = realWarn;
+  });
+
+  test("a reconnect refused with 401 stops the stream and clears features", async () => {
+    // Fake clock: hold each reconnect so the test can fire it on demand.
+    const timers: Array<() => void> = [];
+    globalThis.setTimeout = ((fn: () => void) => {
+      timers.push(fn);
+      return timers.length as unknown as ReturnType<typeof setTimeout>;
+    }) as typeof setTimeout;
+    globalThis.clearTimeout = (() => {}) as typeof clearTimeout;
+    const warnings: string[] = [];
+    console.warn = (...args: unknown[]) => {
+      warnings.push(String(args[0]));
+    };
+    const flush = () => new Promise((resolve) => realSetTimeout(resolve, 0));
+
+    let streamCalls = 0;
+    const fetchFn = createMockFetch((input) => {
+      if (String(input).endsWith("/v1/features/stream")) {
+        streamCalls += 1;
+        // The first stream is closed by the server once the key is revoked;
+        // every reconnect after that is refused.
+        return streamCalls === 1
+          ? sseResponse('event: connected\ndata: {"featuresVersion":1}\n\n')
+          : new Response('{"error":"Unauthorized"}', { status: 401 });
+      }
+      return jsonResponse(
+        { features: [feature({ key: "alpha" })] },
+        { headers: { ETag: '"1"' } },
+      );
+    });
+
+    const ft = new FeatureToggle({
+      apiKey: "ft_test_key",
+      fetch: fetchFn,
+      stream: "auto",
+      visibility: null,
+    });
+    let notifications = 0;
+    ft.subscribe(() => {
+      notifications += 1;
+    });
+
+    await ft.init();
+    await flush();
+    expect(streamCalls).toBe(1);
+    expect(ft.isEnabled("alpha")).toBe(true);
+    const notificationsBefore = notifications;
+
+    // Fire the reconnect: it gets the 401.
+    timers.shift()?.();
+    await flush();
+    expect(streamCalls).toBe(2);
+
+    expect(ft.isEnabled("alpha")).toBe(false);
+    expect(ft.getFeatures()).toEqual([]);
+    expect(notifications).toBe(notificationsBefore + 1);
+    expect(warnings).toContain(
+      "FeatureToggle: API key unauthorized; cache cleared",
+    );
+
+    // No further reconnects are scheduled.
+    expect(timers).toHaveLength(0);
+
+    // A fresh init() opens a new stream rather than staying shut; a 401 on
+    // that first connect stops it the same way.
+    await ft.init();
+    await flush();
+    expect(streamCalls).toBe(3);
+    expect(timers).toHaveLength(0);
+    expect(ft.getFeatures()).toEqual([]);
+    ft.close();
+  });
+});

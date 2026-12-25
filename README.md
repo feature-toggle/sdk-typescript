@@ -1,4 +1,4 @@
-# featuretoggle-sdk-typescript
+# @feature-toggle-dev/sdk-typescript
 
 TypeScript SDK for reading features from the FeatureToggle public API — browser client and Node server entry. Plain JavaScript works.
 
@@ -7,38 +7,40 @@ TypeScript SDK for reading features from the FeatureToggle public API — browse
 ## Install
 
 ```bash
-npm install featuretoggle-sdk-typescript
+npm install @feature-toggle-dev/sdk-typescript
 # or
-pnpm add featuretoggle-sdk-typescript
+pnpm add @feature-toggle-dev/sdk-typescript
 # or
-yarn add featuretoggle-sdk-typescript
+yarn add @feature-toggle-dev/sdk-typescript
 # or
-bun add featuretoggle-sdk-typescript
+bun add @feature-toggle-dev/sdk-typescript
 ```
+
+Previously published as `featuretoggle-sdk-typescript`, which gets no new releases. The API is unchanged, so switching is a rename in `package.json` and your imports.
 
 Both entries ship ESM, CJS, and types:
 
 | Entry | Use for |
 |-------|---------|
-| `featuretoggle-sdk-typescript` | Browser — SSE, `subscribe()`, `close()` |
-| `featuretoggle-sdk-typescript/server` | Node — `init()` + `refresh()` only |
+| `@feature-toggle-dev/sdk-typescript` | Browser — SSE, `subscribe()`, `close()` |
+| `@feature-toggle-dev/sdk-typescript/server` | Node — `init()` + `refresh()` only |
 
 ```javascript
 // ESM
-import { FeatureToggle } from "featuretoggle-sdk-typescript";
-import { FeatureToggleServer } from "featuretoggle-sdk-typescript/server";
+import { FeatureToggle } from "@feature-toggle-dev/sdk-typescript";
+import { FeatureToggleServer } from "@feature-toggle-dev/sdk-typescript/server";
 
 // CJS
-const { FeatureToggle } = require("featuretoggle-sdk-typescript");
-const { FeatureToggleServer } = require("featuretoggle-sdk-typescript/server");
+const { FeatureToggle } = require("@feature-toggle-dev/sdk-typescript");
+const { FeatureToggleServer } = require("@feature-toggle-dev/sdk-typescript/server");
 ```
 
-React UI: [`featuretoggle-sdk-react`](https://www.npmjs.com/package/featuretoggle-sdk-react).
+React UI: [`@feature-toggle-dev/sdk-react`](https://www.npmjs.com/package/@feature-toggle-dev/sdk-react).
 
 ## Quick start
 
 ```typescript
-import { FeatureToggle } from "featuretoggle-sdk-typescript";
+import { FeatureToggle } from "@feature-toggle-dev/sdk-typescript";
 
 const ft = new FeatureToggle({
   apiKey: import.meta.env.VITE_FT_API_KEY!,
@@ -60,7 +62,7 @@ ft.close();
 Server entry:
 
 ```typescript
-import { FeatureToggleServer } from "featuretoggle-sdk-typescript/server";
+import { FeatureToggleServer } from "@feature-toggle-dev/sdk-typescript/server";
 
 const ft = new FeatureToggleServer({
   apiKey: process.env.FT_API_KEY!,

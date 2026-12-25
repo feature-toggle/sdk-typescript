@@ -1,6 +1,6 @@
 # TypeScript cookbook
 
-Recipes for `featuretoggle-sdk-typescript` and `featuretoggle-sdk-typescript/server`. Using React? See [`featuretoggle-sdk-react`](https://www.npmjs.com/package/featuretoggle-sdk-react) and its [Cookbook](https://github.com/feature-toggle/sdk-react/blob/main/INTEGRATION.md).
+Recipes for `@feature-toggle-dev/sdk-typescript` and `@feature-toggle-dev/sdk-typescript/server`. Using React? See [`@feature-toggle-dev/sdk-react`](https://www.npmjs.com/package/@feature-toggle-dev/sdk-react) and its [Cookbook](https://github.com/feature-toggle/sdk-react/blob/main/INTEGRATION.md).
 
 Install and API surface: [README](./README.md). Platform rules (keys, authz, sanitization): [Security](https://featuretoggle.com/docs/security). Transport and refresh cost: [Caching and syncs](https://featuretoggle.com/docs/caching).
 
@@ -8,9 +8,9 @@ Install and API surface: [README](./README.md). Platform rules (keys, authz, san
 
 | Your runtime | Import |
 |--------------|--------|
-| Browser SPA (no framework) | `featuretoggle-sdk-typescript` |
-| Node server / SSR loader / API route | `featuretoggle-sdk-typescript/server` |
-| React UI | [`featuretoggle-sdk-react`](https://www.npmjs.com/package/featuretoggle-sdk-react) (peers this package) |
+| Browser SPA (no framework) | `@feature-toggle-dev/sdk-typescript` |
+| Node server / SSR loader / API route | `@feature-toggle-dev/sdk-typescript/server` |
+| React UI | [`@feature-toggle-dev/sdk-react`](https://www.npmjs.com/package/@feature-toggle-dev/sdk-react) (peers this package) |
 | SSR + hydrated React | Server entry in loader **and** React adapter in client tree |
 
 ---
@@ -22,7 +22,7 @@ Install and API surface: [README](./README.md). Platform rules (keys, authz, san
 One instance at app bootstrap; call methods anywhere. Use a non-production key in the browser ([Security](https://featuretoggle.com/docs/security)).
 
 ```typescript
-import { FeatureToggle } from "featuretoggle-sdk-typescript";
+import { FeatureToggle } from "@feature-toggle-dev/sdk-typescript";
 
 const ft = new FeatureToggle({
   apiKey: import.meta.env.VITE_FT_API_KEY!,
@@ -92,7 +92,7 @@ Reconnects wait a random part of a backoff that doubles from 1 s to 30 s (betwee
 One instance per process. **Await `refresh()`** before reads under concurrent requests, or use a [per-request instance](#per-request-server-instance).
 
 ```typescript
-import { FeatureToggleServer } from "featuretoggle-sdk-typescript/server";
+import { FeatureToggleServer } from "@feature-toggle-dev/sdk-typescript/server";
 
 let ft: FeatureToggleServer | null = null;
 
@@ -163,8 +163,8 @@ Full-stack apps combine **server core** and a **client adapter** — there is no
 
 | Step | Entry | Role |
 |------|-------|------|
-| Loader / middleware | `featuretoggle-sdk-typescript/server` | Redirects, SSR branches, seed data |
-| Client layout | `featuretoggle-sdk-typescript` or `featuretoggle-sdk-react` | Live updates in the browser |
+| Loader / middleware | `@feature-toggle-dev/sdk-typescript/server` | Redirects, SSR branches, seed data |
+| Client layout | `@feature-toggle-dev/sdk-typescript` or `@feature-toggle-dev/sdk-react` | Live updates in the browser |
 | Optional seed | `initialFeatures` on client or React provider | Match SSR without loading flash |
 
 ```
@@ -178,10 +178,10 @@ Route loader          FeatureToggleServer
 
 Server reads stay imperative in loaders and route handlers. The client handles hydration and subscriptions.
 
-For React apps, use [`featuretoggle-sdk-react`](https://www.npmjs.com/package/featuretoggle-sdk-react) on the client — see its [SSR seed pattern](https://github.com/feature-toggle/sdk-react/blob/main/INTEGRATION.md#ssr-seed-no-flash).
+For React apps, use [`@feature-toggle-dev/sdk-react`](https://www.npmjs.com/package/@feature-toggle-dev/sdk-react) on the client — see its [SSR seed pattern](https://github.com/feature-toggle/sdk-react/blob/main/INTEGRATION.md#ssr-seed-no-flash).
 
 ---
 
 ## React adapter
 
-Prefer [`featuretoggle-sdk-react`](https://www.npmjs.com/package/featuretoggle-sdk-react) for `FeatureToggleProvider`, `useFeature`, and `useFeatureToggle`. Recipes: [React cookbook](https://github.com/feature-toggle/sdk-react/blob/main/INTEGRATION.md).
+Prefer [`@feature-toggle-dev/sdk-react`](https://www.npmjs.com/package/@feature-toggle-dev/sdk-react) for `FeatureToggleProvider`, `useFeature`, and `useFeatureToggle`. Recipes: [React cookbook](https://github.com/feature-toggle/sdk-react/blob/main/INTEGRATION.md).

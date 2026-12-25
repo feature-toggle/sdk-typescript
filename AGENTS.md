@@ -1,4 +1,4 @@
-# AGENTS.md — featuretoggle-sdk-typescript
+# AGENTS.md — @feature-toggle-dev/sdk-typescript
 
 The core SDK for the FeatureToggle read-only Feature API. This repo is **public**, so only reference things in it or public URLs (`https://featuretoggle.com/docs/*`).
 
@@ -24,5 +24,5 @@ The core SDK for the FeatureToggle read-only Feature API. This repo is **public*
 ## Verify and release
 
 - Run `bun run verify` (format, lint, types, test).
-- Publishing happens when a version tag is pushed, which triggers `.github/workflows/publish.yml`. Only do it when asked. Bump the version in `package.json`, and coordinate with `featuretoggle-sdk-react`'s peer range.
+- Publishing happens when a version tag is pushed, which triggers `.github/workflows/publish.yml`. Only do it when asked. Bump the version in `package.json`, and coordinate with `@feature-toggle-dev/sdk-react`'s peer range.
 - Biome: `biome.standalone.json` is used standalone. `biome.json` (`extends: "//"`) only applies when this repo is checked out inside a parent Biome workspace.

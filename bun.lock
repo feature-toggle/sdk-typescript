@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "featuretoggle-sdk-typescript",
+      "name": "@feature-toggle-dev/sdk-typescript",
       "devDependencies": {
         "@biomejs/biome": "2.5.4",
         "@eslint/js": "^9.28.0",

@@ -1,5 +1,7 @@
 # featuretoggle-sdk-typescript
 
+> **Deprecated.** This package has been renamed to [`@feature-toggle-dev/sdk-typescript`](https://www.npmjs.com/package/@feature-toggle-dev/sdk-typescript). Install that instead: the API is unchanged, so switching is a rename in `package.json` and your imports. This name gets no further releases.
+
 TypeScript SDK for reading features from the FeatureToggle public API — browser client and Node server entry. Plain JavaScript works.
 
 [![Publish to npm](https://github.com/feature-toggle/sdk-typescript/actions/workflows/publish.yml/badge.svg)](https://github.com/feature-toggle/sdk-typescript/actions/workflows/publish.yml)
